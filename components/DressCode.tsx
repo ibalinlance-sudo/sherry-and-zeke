@@ -27,7 +27,18 @@ export default function DressCode() {
           <p className="eyebrow">Dress Code</p>
           <h2 className="title">What to <em>Wear</em></h2>
           <div className="rule" />
-          {dc.subtitle && <p className="dress-sub">{dc.subtitle}</p>}
+          {dc.subtitle && (
+            // scrolling ribbon of the motif's name: two identical halves slide left in a seamless loop
+            <p className="dress-sub dress-marquee" aria-label={dc.subtitle}>
+              <span className="dress-marquee-track" aria-hidden>
+                {[0, 1].map((half) => (
+                  <span key={half} className="dress-marquee-half">
+                    {Array.from({ length: 4 }, (_, i) => <span key={i} className="dress-marquee-item">{dc.subtitle}<i>✦</i></span>)}
+                  </span>
+                ))}
+              </span>
+            </p>
+          )}
         </div>
       </div>
       <div className="section dress-body" style={{ paddingTop: 30 }}>

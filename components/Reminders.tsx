@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { defaultWedding } from "@/lib/wedding";
 import { useWedding } from "./WeddingProvider";
 import Bubbles from "./Bubbles";
+import SectionDeco from "./SectionDeco";
 
 // Background sparkles: [left %, top %, size px, twinkle s, delay s, rise px]. Fixed values so server and browser match.
 const SPARKS: [number, number, number, number, number, number][] = [
@@ -69,6 +70,8 @@ export default function Reminders() {
             animationDuration: `${dur}s, ${dur * 3}s`, animationDelay: `${delay}s, ${delay * 2}s`, "--rise": `${-rise}px` } as React.CSSProperties} />
         ))}
       </div>
+      {/* pink wisteria: a garland from the top, the four corners, sprigs at the sides (desktop) and a rose frame */}
+      <SectionDeco spots={["top", "tl", "tr", "bl", "br", "ml", "mr"]} />
       <Bubbles variant="scatter" />
       <div className="container gr">
         {photos.length > 0 && (

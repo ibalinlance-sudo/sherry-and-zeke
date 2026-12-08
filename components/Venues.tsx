@@ -116,7 +116,7 @@ export default function Venues() {
 
   return (
     <section id="details" className="section sec-ivory grain has-deco">
-      <SectionDeco spots={["tl", "br", "mr", "ml"]} />
+      <SectionDeco spots={["top", "tl", "tr", "bl", "br"]} />
       <div className="container">
         <header className="sec-head reveal">
           <p className="eyebrow">The Wedding Day</p>

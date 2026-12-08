@@ -7,11 +7,11 @@ type Tone = {
   stroke: string; band: string; vein: string; eye: string; spot: string;
 };
 export const BUTTERFLY_TONES: Tone[] = [
-  { wing: ["#a8705a", "#d3a39a", "#e9cdc7", "#f6e8e4", "#c99a90"], stroke: "#9a6a5c", band: "#a86f63", vein: "#7d5247", eye: "#9b6556", spot: "#fff7f4" }, // dusty blush
-  { wing: ["#8a4f3a", "#b97a60", "#d9a58c", "#f0d6c8", "#b07058"], stroke: "#86513d", band: "#8f553f", vein: "#6a3e2e", eye: "#7c4836", spot: "#fdf1ea" }, // terracotta
-  { wing: ["#4e3026", "#6f4636", "#9a6c58", "#cfae9c", "#6a4334"], stroke: "#4a2e24", band: "#43291f", vein: "#3a2219", eye: "#3f261d", spot: "#f2e4da" }, // deep cocoa
-  { wing: ["#7a6155", "#a88f82", "#cbb3a6", "#ebdfd7", "#a3897b"], stroke: "#7a6052", band: "#7d6356", vein: "#5c463b", eye: "#74594b", spot: "#fbf5f1" }, // beige taupe
-  { wing: ["#a98a7a", "#d9c4b6", "#efe3da", "#fbf6f2", "#cdb3a3"], stroke: "#a88674", band: "#b08f7d", vein: "#8a6b5b", eye: "#a4826f", spot: "#ffffff" }, // warm ivory
+  { wing: ["#aa5864", "#d598a9", "#eac6cf", "#f7e3e4", "#cb8e9e"], stroke: "#9c5a68", band: "#aa6174", vein: "#7f4553", eye: "#9d5464", spot: "#fff4f4" }, // dusty blush
+  { wing: ["#8c3846", "#bc5d6b", "#db8a93", "#f1c7ca", "#b35564"], stroke: "#883b47", band: "#913d4a", vein: "#6c2c37", eye: "#7e3441", spot: "#feebe9" }, // terracotta
+  { wing: ["#4f252d", "#71343e", "#9c565f", "#d19a9f", "#6c323b"], stroke: "#4b232a", band: "#441e24", vein: "#3b181e", eye: "#401c22", spot: "#f3ddd9" }, // deep cocoa
+  { wing: ["#7b5458", "#a98185", "#cca5a8", "#ecd9d6", "#a47a7d"], stroke: "#7b5154", band: "#7e5559", vein: "#5d3a3e", eye: "#754a4e", spot: "#fbf2f1" }, // beige taupe
+  { wing: ["#aa797d", "#dab5b6", "#f0ddd9", "#fbf3f2", "#cea2a4"], stroke: "#aa7277", band: "#b27b80", vein: "#8b5a5e", eye: "#a66d72", spot: "#ffffff" }, // warm ivory
 ];
 const toneOf = (i: number) => BUTTERFLY_TONES[((i % BUTTERFLY_TONES.length) + BUTTERFLY_TONES.length) % BUTTERFLY_TONES.length];
 
@@ -77,14 +77,14 @@ function Body() {
     <svg className="bf-body" viewBox="0 0 20 110" aria-hidden>
       <defs>
         <linearGradient id="bf-body-g" x1="0" x2="1">
-          <stop offset="0" stopColor="#4a2e24" /><stop offset=".45" stopColor="#7a5040" /><stop offset="1" stopColor="#3d251c" />
+          <stop offset="0" stopColor="#4b232a" /><stop offset=".45" stopColor="#7c3e48" /><stop offset="1" stopColor="#3e1b21" />
         </linearGradient>
       </defs>
       {/* antennae with clubbed tips */}
-      <g fill="none" stroke="#4a2e24" strokeWidth=".9" strokeLinecap="round">
+      <g fill="none" stroke="#4b232a" strokeWidth=".9" strokeLinecap="round">
         <path d="M9 30 C 7 20, 3 12, 0 4" /><path d="M11 30 C 13 20, 17 12, 20 4" />
       </g>
-      <circle cx="0.6" cy="4.5" r="1.4" fill="#4a2e24" /><circle cx="19.4" cy="4.5" r="1.4" fill="#4a2e24" />
+      <circle cx="0.6" cy="4.5" r="1.4" fill="#4b232a" /><circle cx="19.4" cy="4.5" r="1.4" fill="#4b232a" />
       <ellipse cx="10" cy="34" rx="3.6" ry="3.4" fill="url(#bf-body-g)" />
       <ellipse cx="10" cy="46" rx="3.8" ry="9" fill="url(#bf-body-g)" />
       <ellipse cx="10" cy="72" rx="2.8" ry="17" fill="url(#bf-body-g)" />

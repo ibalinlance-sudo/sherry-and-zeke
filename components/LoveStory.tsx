@@ -46,7 +46,7 @@ export default function LoveStory() {
 
   return (
     <section id="love-story" className="section sec-cream grain story has-deco">
-      <SectionDeco spots={["tr", "bl", "ml"]} />
+      <SectionDeco spots={["tl", "tr", "bl", "br"]} />
       <Bubbles variant="scatter" />
       <div className="container">
         <header className="sec-head reveal">
@@ -82,6 +82,12 @@ export default function LoveStory() {
             </li>
           ))}
         </ol>
+        {loveStory.verse && (
+          <blockquote className="story-verse reveal">
+            <p>{loveStory.verse}</p>
+            {loveStory.verseRef && <cite>{loveStory.verseRef}</cite>}
+          </blockquote>
+        )}
       </div>
     </section>
   );

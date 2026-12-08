@@ -2,14 +2,11 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useWedding } from "./WeddingProvider";
 import { IconCopy } from "./Icons";
+import SectionDeco from "./SectionDeco";
 import { useToast, copyText } from "./useToast";
 
 // photos never shown in "Our Story in Frames", even if they are in the gallery list
-const HIDDEN = new Set([
-  "/images/portrait/couples (4).webp",
-  "/images/portrait/couples (15).webp",
-  "/images/portrait/couples (60).webp",
-]);
+const HIDDEN = new Set<string>([]);
 const isHidden = (src: string) => {
   try { return HIDDEN.has(decodeURI(src.split(/[?#]/)[0])); } catch { return HIDDEN.has(src); }
 };
@@ -34,7 +31,8 @@ export default function Gallery() {
   }, [idx, go]);
 
   return (
-    <section id="gallery" className="section sec-ivory">
+    <section id="gallery" className="section sec-ivory has-deco">
+      <SectionDeco spots={["tl", "br"]} frame={false} />
       <div className="container">
         <header className="sec-head reveal">
           <p className="eyebrow">Moments</p>
