@@ -58,7 +58,7 @@ export const defaultWedding = {
   // Save the Date film (YouTube), shown right after the calendar. Paste any YouTube link in the dashboard.
   // thumbnail: picture shown before playing (empty = YouTube's own thumbnail)
   video: {
-    url: "", // "" hides the section
+    url: "https://youtu.be/qSpEqttcT18", // "" hides the section
     thumbnail: "/images/landscape/couples%20(50).webp",
     eyebrow: "A little film for you",
     title: "Save the Date",
