@@ -1,17 +1,17 @@
 // The butterfly drawing, shared by the envelope (EnvButterflies) and the garden (ButterflyGarden).
 // Wings flap in 3D through CSS (globals.css .bfly); --flap sets the wingbeat.
-// Five tones from the wedding motif: Dusty Blush, Terracotta, Deep Cocoa, Beige Taupe and Warm Ivory.
+// Five tones from the autumn motif: Monarch Rust, Burgundy, Golden Amber, Terracotta and Sage Olive.
 
 type Tone = {
   wing: [string, string, string, string, string]; // gradient from the body out to the wing edge
   stroke: string; band: string; vein: string; eye: string; spot: string;
 };
 export const BUTTERFLY_TONES: Tone[] = [
-  { wing: ["#aa5864", "#d598a9", "#eac6cf", "#f7e3e4", "#cb8e9e"], stroke: "#9c5a68", band: "#aa6174", vein: "#7f4553", eye: "#9d5464", spot: "#fff4f4" }, // dusty blush
-  { wing: ["#8c3846", "#bc5d6b", "#db8a93", "#f1c7ca", "#b35564"], stroke: "#883b47", band: "#913d4a", vein: "#6c2c37", eye: "#7e3441", spot: "#feebe9" }, // terracotta
-  { wing: ["#4f252d", "#71343e", "#9c565f", "#d19a9f", "#6c323b"], stroke: "#4b232a", band: "#441e24", vein: "#3b181e", eye: "#401c22", spot: "#f3ddd9" }, // deep cocoa
-  { wing: ["#7b5458", "#a98185", "#cca5a8", "#ecd9d6", "#a47a7d"], stroke: "#7b5154", band: "#7e5559", vein: "#5d3a3e", eye: "#754a4e", spot: "#fbf2f1" }, // beige taupe
-  { wing: ["#aa797d", "#dab5b6", "#f0ddd9", "#fbf3f2", "#cea2a4"], stroke: "#aa7277", band: "#b27b80", vein: "#8b5a5e", eye: "#a66d72", spot: "#ffffff" }, // warm ivory
+  { wing: ["#7a2a14", "#c4561e", "#e2832f", "#f0a84a", "#4a1d12"], stroke: "#3a160e", band: "#3a160e", vein: "#2e120b", eye: "#5a2210", spot: "#fff4dc" }, // monarch rust
+  { wing: ["#4e141a", "#7d2128", "#a8423a", "#d9895a", "#3d1014"], stroke: "#3a0f13", band: "#2f0b0f", vein: "#2a0a0d", eye: "#c98a3e", spot: "#f7e3c0" }, // burgundy
+  { wing: ["#9a5a14", "#d9962f", "#ecbb57", "#f7dc95", "#8a4c18"], stroke: "#6b3a12", band: "#6e3613", vein: "#5a2e0e", eye: "#8a3a18", spot: "#fff8e6" }, // golden amber
+  { wing: ["#7f3218", "#b65231", "#d77a4c", "#efb88a", "#6e2a16"], stroke: "#5b2412", band: "#5a2010", vein: "#4a1b0e", eye: "#6d2128", spot: "#fdf0dc" }, // terracotta
+  { wing: ["#4f5226", "#7d7f3f", "#a6a86c", "#d6d4a8", "#545628"], stroke: "#3e401c", band: "#3b3d1a", vein: "#33351a", eye: "#a5481f", spot: "#fbf6e2" }, // sage olive
 ];
 const toneOf = (i: number) => BUTTERFLY_TONES[((i % BUTTERFLY_TONES.length) + BUTTERFLY_TONES.length) % BUTTERFLY_TONES.length];
 
@@ -77,14 +77,14 @@ function Body() {
     <svg className="bf-body" viewBox="0 0 20 110" aria-hidden>
       <defs>
         <linearGradient id="bf-body-g" x1="0" x2="1">
-          <stop offset="0" stopColor="#4b232a" /><stop offset=".45" stopColor="#7c3e48" /><stop offset="1" stopColor="#3e1b21" />
+          <stop offset="0" stopColor="#2e140d" /><stop offset=".45" stopColor="#5e2f1d" /><stop offset="1" stopColor="#24100a" />
         </linearGradient>
       </defs>
       {/* antennae with clubbed tips */}
-      <g fill="none" stroke="#4b232a" strokeWidth=".9" strokeLinecap="round">
+      <g fill="none" stroke="#2e140d" strokeWidth=".9" strokeLinecap="round">
         <path d="M9 30 C 7 20, 3 12, 0 4" /><path d="M11 30 C 13 20, 17 12, 20 4" />
       </g>
-      <circle cx="0.6" cy="4.5" r="1.4" fill="#4b232a" /><circle cx="19.4" cy="4.5" r="1.4" fill="#4b232a" />
+      <circle cx="0.6" cy="4.5" r="1.4" fill="#2e140d" /><circle cx="19.4" cy="4.5" r="1.4" fill="#2e140d" />
       <ellipse cx="10" cy="34" rx="3.6" ry="3.4" fill="url(#bf-body-g)" />
       <ellipse cx="10" cy="46" rx="3.8" ry="9" fill="url(#bf-body-g)" />
       <ellipse cx="10" cy="72" rx="2.8" ry="17" fill="url(#bf-body-g)" />

@@ -1,16 +1,15 @@
-// Soft background for a light section: a CSS watercolour wash in dusty pink and lavender, a fine rose frame,
-// pink wisteria in the corners and (optionally) a wisteria garland hanging from the top.
+// Soft background for a light section: the couple's watercolour paper, a fine amber frame and autumn leaf sprigs
+// in the corners (public/decoration). There is no hanging garland in this set, so a "top" spot shows nothing.
 // Purely decorative: sits behind the content and ignores clicks.
 type Spot = "tl" | "tr" | "bl" | "br" | "ml" | "mr" | "top";
 
-const SRC: Record<Spot, string> = {
-  tl: "/decoration/left-top.webp",
-  tr: "/decoration/right-top.webp",
-  bl: "/decoration/left-bottom.webp",
-  br: "/decoration/right-bottom.webp",
-  ml: "/decoration/left-bottom.webp",
-  mr: "/decoration/right-top.webp",
-  top: "/decoration/top-decoration.webp",
+const SRC: Partial<Record<Spot, string>> = {
+  tl: "/decoration/top-left.webp",
+  tr: "/decoration/top-right.webp",
+  bl: "/decoration/bottom-left.webp",
+  br: "/decoration/bottom-right.webp",
+  ml: "/decoration/deco-bottom-left.webp",
+  mr: "/decoration/top-right.webp",
 };
 
 export default function SectionDeco({ spots, frame = true }: { spots: Spot[]; frame?: boolean }) {
@@ -18,7 +17,7 @@ export default function SectionDeco({ spots, frame = true }: { spots: Spot[]; fr
     <div className="sdeco" aria-hidden>
       <span className="sdeco-wash" />
       {frame && <span className="sdeco-frame" />}
-      {spots.map((s) => <img key={s} className={`sdeco-flower sdeco-${s}`} src={SRC[s]} alt="" loading="lazy" decoding="async" />)}
+      {spots.filter((s) => SRC[s]).map((s) => <img key={s} className={`sdeco-flower sdeco-${s}`} src={SRC[s]} alt="" loading="lazy" decoding="async" />)}
     </div>
   );
 }

@@ -70,7 +70,7 @@ export default function Reminders() {
             animationDuration: `${dur}s, ${dur * 3}s`, animationDelay: `${delay}s, ${delay * 2}s`, "--rise": `${-rise}px` } as React.CSSProperties} />
         ))}
       </div>
-      {/* pink wisteria: a garland from the top, the four corners, sprigs at the sides (desktop) and a rose frame */}
+      {/* autumn leaves: the four corners, sprigs at the sides (desktop) and an amber frame */}
       <SectionDeco spots={["top", "tl", "tr", "bl", "br", "ml", "mr"]} />
       <Bubbles variant="scatter" />
       <div className="container gr">

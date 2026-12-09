@@ -11,8 +11,8 @@ import { useEffect } from "react";
 // [rgb, weight] — on light paper: antique gold, soft gold, champagne, a touch of coffee and sage; on dark panels: champagne golds
 const LIGHT = [["179,139,62", 5], ["210,182,127", 4], ["217,198,168", 2], ["122,90,58", 1], ["168,181,154", 1]] as const;
 const DARK = [["255,236,190", 4], ["241,214,150", 4], ["214,180,112", 3], ["243,231,215", 1]] as const;
-// falling petals (light paper only): ivory, cream, champagne, a little gold
-const PETALS = [["255,252,245", 3], ["243,231,215", 4], ["217,198,168", 3], ["201,166,104", 2]] as const;
+// falling petals (light paper only): autumn leaf tones — rust, amber, burgundy, golden ochre and a little olive
+const PETALS = [["196,92,44", 4], ["222,140,58", 4], ["142,42,36", 2], ["214,168,82", 3], ["132,128,62", 1]] as const;
 type Kind = "speck" | "bokeh" | "star" | "petal";
 type Mote = { k: Kind; x: number; y: number; r: number; vy: number; sway: number; sp: number; ph: number; a: number; tw: number; c: string; rot: number; vr: number };
 

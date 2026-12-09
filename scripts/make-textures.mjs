@@ -33,7 +33,7 @@ function paper(size, base) {
 }
 
 fs.mkdirSync('public/textures', { recursive: true });
-// deep dusty rose (#83434f); file name kept from the template
-await linen(512, [131, 67, 79]).webp({ quality: 82 }).toFile('public/textures/linen-burgundy.webp');
-await paper(320, [250, 243, 241]).webp({ quality: 85 }).toFile('public/textures/photo-paper.webp');
+// deep autumn burgundy (#7a2a22); file name kept from the template
+await linen(512, [122, 42, 34]).webp({ quality: 82 }).toFile('public/textures/linen-burgundy.webp');
+await paper(320, [251, 243, 230]).webp({ quality: 85 }).toFile('public/textures/photo-paper.webp');
 for (const f of fs.readdirSync('public/textures')) console.log(f, Math.round(fs.statSync('public/textures/' + f).size / 1024) + 'K');

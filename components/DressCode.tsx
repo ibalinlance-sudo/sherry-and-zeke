@@ -41,7 +41,7 @@ export default function DressCode() {
           )}
         </div>
       </div>
-      <div className="section dress-body" style={{ paddingTop: 30 }}>
+      <div className="section dress-body" style={{ paddingTop: 12 }}>
         {dc.showGuide !== false && dc.guideImage && (
           <figure className="dress-guide reveal d1">
             <img src={dc.guideImage} alt="Guest attire guide in the wedding colors" loading="lazy" decoding="async" />

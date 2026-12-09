@@ -6,7 +6,7 @@ import fs from 'fs';
 import path from 'path';
 
 // Finds "couples (n)" in the folder with any of these extensions.
-const EXTS = ['jpg', 'jpeg', 'png', 'webp'];
+const EXTS = ['jpg', 'JPG', 'jpeg', 'JPEG', 'png', 'PNG', 'webp'];
 const find = (dir, n) => {
   for (const ext of EXTS) {
     const file = `${dir}/couples (${n}).${ext}`;

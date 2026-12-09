@@ -2,25 +2,30 @@
 // is drawn from the palette built here; light and dark tones are derived from the chosen colours.
 
 export const OPENING_COLORS: { key: string; label: string; hint: string; def: string }[] = [
-  { key: "envelope", label: "Envelope", hint: "The paper of the envelope and its flap", def: "#d6a3ab" },
-  { key: "stripe1", label: "Liner stripe 1", hint: "Dark stripe inside the envelope", def: "#c9b8e0" },
-  { key: "stripe2", label: "Liner stripe 2", hint: "Light stripe inside the envelope", def: "#fbf3ef" },
-  { key: "petal", label: "Liner flowers", hint: "Peonies and leaves printed on the liner", def: "#e3b9c0" },
-  { key: "ink", label: "Flower outlines", hint: "Line drawing of the liner flowers", def: "#8a4a5a" },
-  { key: "seal", label: "Wax seal", hint: "The seal that cracks open", def: "#b26f7d" },
+  { key: "envelope", label: "Envelope", hint: "The paper of the envelope and its flap", def: "#c9874f" },
+  { key: "stripe1", label: "Liner stripe 1", hint: "Dark stripe inside the envelope", def: "#a9472a" },
+  { key: "stripe2", label: "Liner stripe 2", hint: "Light stripe inside the envelope", def: "#f8ead3" },
+  { key: "petal", label: "Liner flowers", hint: "Peonies and leaves printed on the liner", def: "#e0a463" },
+  { key: "ink", label: "Flower outlines", hint: "Line drawing of the liner flowers", def: "#862b24" },
+  { key: "seal", label: "Wax seal", hint: "The seal that cracks open", def: "#9c3a26" },
 ];
 
 const HEX = /^#[0-9a-f]{6}$/i;
 
 // Bouquets included with the site (public/decoration). Tall ones hang down the envelope's side automatically.
 export const BOUQUETS: [src: string, name: string, tall: boolean][] = [
-  ["/decoration/left-bottom.webp", "Pink wisteria (bottom left)", false],
-  ["/decoration/left-top.webp", "Pink wisteria (top left)", false],
+  ["/decoration/bottom-left.webp", "Autumn leaves (bottom left)", false],
+  ["/decoration/deco-bottom-left.webp", "Autumn sprig (bottom left)", false],
+  ["/decoration/top-left.webp", "Autumn leaves (top left)", false],
 ];
 /** The envelope's bouquet. Bouquets of the earlier template (no longer in public/decoration) that a dashboard save may still
  *  hold mean "the default" now, so the envelope never shows a missing picture. */
-const RETIRED = new Set(["/decoration/corner-deco.webp", "/decoration/bottom-left-deco.webp", "/decoration/left-corner.webp", "/decoration/peony-corner.webp", "/decoration/orchid-calla.webp", "/decoration/peony-bouquet.webp", "/decoration/bottomleft.webp", "/decoration/rose-corner.webp"]);
+const RETIRED = new Set(["/decoration/left-bottom.webp", "/decoration/left-top.webp", "/decoration/corner-deco.webp", "/decoration/bottom-left-deco.webp", "/decoration/left-corner.webp", "/decoration/peony-corner.webp", "/decoration/orchid-calla.webp", "/decoration/peony-bouquet.webp", "/decoration/bottomleft.webp", "/decoration/rose-corner.webp"]);
 export const bouquetSrc = (v: string | undefined, def: string) => (v && RETIRED.has(v) ? def : v ?? def);
+/** The envelope's liner picture. Liners of the earlier template (the plain paper backgrounds) that a dashboard save may
+ *  still hold mean "the default" now: the autumn eucalyptus pattern (public/decoration/envelope-liner.webp). */
+const RETIRED_LINERS = new Set(["/decoration/background.webp", "/decoration/backgroundimage.webp"]);
+export const linerSrc = (v: string | undefined, def: string) => (v && RETIRED_LINERS.has(v) ? def : v ?? def);
 
 /** Blend a #rrggbb colour toward white (t > 0) or black (t < 0). */
 export function tint(hex: string, t: number): string {

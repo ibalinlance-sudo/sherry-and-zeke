@@ -115,7 +115,10 @@ export default function Entourage() {
   // bearers: Bible, Ring, Coin first (in that order), then any other bearer title
   const bearerTitles = [...new Set([...BEARER_ORDER, ...g.bearers.map((m) => m.sub ?? "Bearer")])];
   const bearers: Col[] = bearerTitles.map((t) => ({ title: t, names: g.bearers.filter((m) => (m.sub ?? "Bearer") === t).map((m) => m.invite.name) }));
-  const extra = customGroups(g.custom, wedding.customRoles).map((c) => ({ title: c.label, names: c.members.map((m) => m.invite.name) }));
+  const custom = customGroups(g.custom, wedding.customRoles).map((c) => ({ title: c.label, names: c.members.map((m) => m.invite.name) }));
+  // the officiant heads the entourage; other roles of your own (brothers of the couple…) follow the parents
+  const lead = custom.filter((c) => /officiant|minister|pastor|priest/i.test(c.title));
+  const extra = custom.filter((c) => !lead.includes(c));
   const chunks = <T,>(a: T[], n: number) => Array.from({ length: Math.ceil(a.length / n) }, (_, i) => a.slice(i * n, i * n + n));
 
   return (
@@ -131,10 +134,12 @@ export default function Entourage() {
             {wedding.entourageFamilies && <p className="ent-families">{wedding.entourageFamilies}</p>}
           </header>
 
-          {/* "Family of the Groom" when the roles say family, else "Parents of the Groom" */}
-          <Pair left={{ title: `${familyWord("parentsGroom")} of the Groom`, names: names("parentsGroom") }} right={{ title: `${familyWord("parentsBride")} of the Bride`, names: names("parentsBride") }} />
+          {lead.map((c) => <Single key={c.title} col={c} />)}
           <Sponsors title="Principal Sponsors" people={[...g.ninongs.map((m) => ({ m, female: false })), ...g.ninangs.map((m) => ({ m, female: true }))]
             .sort((a, b) => a.m.index - b.m.index).map(({ m, female }) => ({ name: m.invite.name, female }))} />
+          {/* "Family of the Groom" when the roles say family, else "Parents of the Groom" */}
+          <Pair left={{ title: `${familyWord("parentsGroom")} of the Groom`, names: names("parentsGroom") }} right={{ title: `${familyWord("parentsBride")} of the Bride`, names: names("parentsBride") }} />
+          {chunks(extra, 3).map((row, i) => <Trio key={`x${i}`} cols={row} />)}
           <Trio cols={[
             { title: "Candle Sponsors", names: names("candleSponsors") },
             { title: "Veil Sponsors", names: names("veilSponsors") },
@@ -144,7 +149,6 @@ export default function Entourage() {
           <Pair left={{ title: "Groomsmen", names: names("groomSquad") }} right={{ title: "Bridesmaids", names: names("brideSquad") }} />
           {chunks(bearers.filter((b) => b.names.length), 3).map((row, i) => <Trio key={`b${i}`} cols={row} />)}
           {g.flowerGirls.length > 0 && <Single col={{ title: "Flower Girls", names: names("flowerGirls") }} />}
-          {chunks(extra, 3).map((row, i) => <Trio key={`x${i}`} cols={row} />)}
           {crew.map((c) => <Crew key={c.title} title={c.title} people={c.people} />)}
         </div>
       </div>
