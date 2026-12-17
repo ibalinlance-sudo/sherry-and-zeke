@@ -54,6 +54,27 @@ function Sponsors({ title, people }: { title: string; people: { name: string; fe
   );
 }
 
+/** One role with its heading centred and its names in two facing columns: left right-aligned, right left-aligned
+ *  (e.g. father | mother). An odd last name is centred under them. */
+function Split({ col }: { col: Col }) {
+  if (!col.names.length) return null;
+  if (col.names.length === 1) return <Single col={col} />;
+  const rows = Array.from({ length: Math.ceil(col.names.length / 2) }, (_, i) => col.names.slice(i * 2, i * 2 + 2));
+  return (
+    <div className="ent-row ent-split reveal">
+      {col.title && <h3 className="ent-role">{col.title}</h3>}
+      <ul className="ent-names ent-couples">
+        {rows.map(([l, r], i) => (
+          <li key={l + (r ?? "") + i} style={{ ["--i" as string]: i }} className={r === undefined ? "is-solo" : undefined}>
+            <span className="is-left">{l}</span>
+            {r !== undefined && <span className="is-right">{r}</span>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 /** Up to three roles side by side, each centred (two per row on phones). */
 function Trio({ cols }: { cols: Col[] }) {
   const shown = cols.filter((c) => c.names.length);
@@ -137,8 +158,9 @@ export default function Entourage() {
           {lead.map((c) => <Single key={c.title} col={c} />)}
           <Sponsors title="Principal Sponsors" people={[...g.ninongs.map((m) => ({ m, female: false })), ...g.ninangs.map((m) => ({ m, female: true }))]
             .sort((a, b) => a.m.index - b.m.index).map(({ m, female }) => ({ name: m.invite.name, female }))} />
-          {/* "Family of the Groom" when the roles say family, else "Parents of the Groom" */}
-          <Pair left={{ title: `${familyWord("parentsGroom")} of the Groom`, names: names("parentsGroom") }} right={{ title: `${familyWord("parentsBride")} of the Bride`, names: names("parentsBride") }} />
+          {/* "Family of the Groom" when the roles say family, else "Parents of the Groom"; heading centred, names facing */}
+          <Split col={{ title: `${familyWord("parentsGroom")} of the Groom`, names: names("parentsGroom") }} />
+          <Split col={{ title: `${familyWord("parentsBride")} of the Bride`, names: names("parentsBride") }} />
           {chunks(extra, 3).map((row, i) => <Trio key={`x${i}`} cols={row} />)}
           <Trio cols={[
             { title: "Candle Sponsors", names: names("candleSponsors") },
